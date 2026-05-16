@@ -91,7 +91,7 @@ export function Contact() {
                 <p className="font-semibold text-gray-800 dark:text-zinc-100">{tr("brandFull")}</p>
                 <p className="text-sm text-gray-600 dark:text-zinc-400 mt-2">{PHARMACY.address.full}</p>
                 <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PHARMACY.address.full)}`}
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PHARMACY.address.mapsQuery)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-block mt-4 text-sm font-medium text-green-700 dark:text-green-400 hover:underline"

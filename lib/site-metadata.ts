@@ -1,20 +1,18 @@
 import type { Metadata } from "next";
 import { PHARMACY } from "./pharmacy";
 
-export const SITE_TITLE =
-  "Bayajid Pharmacy & Surgical | Birganj, Dinajpur, Bangladesh";
+export const SITE_TITLE = `${PHARMACY.name} | ${PHARMACY.address.full}`;
 
-export const SITE_DESCRIPTION =
-  "Trusted pharmacy in Birganj, Dinajpur, Bangladesh. Browse 2,100+ medicines, tablets, syrups, capsules & surgical supplies. Open daily 8 AM – 10 PM. Call +880 1820-250279.";
+export const SITE_DESCRIPTION = `Trusted pharmacy in ${PHARMACY.address.full}, Bangladesh. Browse 2,100+ medicines, tablets, syrups & surgical supplies at ${PHARMACY.domain}. Open 8 AM – 10 PM. Call ${PHARMACY.phone}.`;
 
 export const SITE_KEYWORDS = [
   "Bayajid Pharmacy",
+  "bayajid.com",
   "pharmacy Birganj",
   "pharmacy Dinajpur",
-  "medicine shop Bangladesh",
+  "medicine shop Birganj",
   "surgical supplies Dinajpur",
-  "OTC medicine",
-  "pharmacy near me",
+  "OTC medicine Bangladesh",
   "ঔষধের দোকান বীরগঞ্জ",
   "ফার্মেসি দিনাজপুর",
 ];
@@ -26,7 +24,10 @@ export function getSiteUrl(): string {
   if (process.env.VERCEL_URL) {
     return `https://${process.env.VERCEL_URL}`;
   }
-  return "http://localhost:3000";
+  if (process.env.NODE_ENV === "development") {
+    return "http://localhost:3000";
+  }
+  return PHARMACY.website;
 }
 
 export function buildSiteMetadata(): Metadata {
@@ -41,7 +42,7 @@ export function buildSiteMetadata(): Metadata {
     description: SITE_DESCRIPTION,
     keywords: SITE_KEYWORDS,
     applicationName: PHARMACY.name,
-    authors: [{ name: PHARMACY.name }],
+    authors: [{ name: PHARMACY.name, url: PHARMACY.website }],
     creator: PHARMACY.name,
     publisher: PHARMACY.name,
     formatDetection: {

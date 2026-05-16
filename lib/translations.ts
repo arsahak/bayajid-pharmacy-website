@@ -122,7 +122,7 @@ export const translations = {
 
     heroBadge: "Trusted Pharmacy in Dinajpur",
     heroSubtitle:
-      "Browse medicines, tablets, syrups, capsules, and surgical supplies. Search by name, brand, or generic — then visit us in Birganj, Dinajpur, Bangladesh.",
+      "Browse medicines, tablets, syrups, capsules, and surgical supplies. Search by name, brand, or generic — then visit us in Birganj, Dinajpur.",
     heroFeature1: "2,100+ Products",
     heroFeature2: "Tablets & Syrups",
     heroFeature3: "Licensed Pharmacy",

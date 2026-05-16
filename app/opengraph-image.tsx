@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { PHARMACY } from "@/lib/pharmacy";
 
-export const alt = "Bayajid Pharmacy & Surgical | Birganj, Dinajpur, Bangladesh";
+export const alt = "Bayajid Pharmacy & Surgical | Birganj, Dinajpur | bayajid.com";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -79,8 +79,8 @@ export default function OpenGraphImage() {
               margin: 0,
             }}
           >
-            Trusted pharmacy in Birganj, Dinajpur. Medicines, tablets, syrups & surgical
-            supplies.
+            Trusted pharmacy in Birganj, Dinajpur — bayajid.com. Medicines, syrups &
+            surgical supplies.
           </p>
           <div style={{ display: "flex", gap: 14 }}>
             {["Medicines", "Surgical", "Licensed"].map((tag) => (

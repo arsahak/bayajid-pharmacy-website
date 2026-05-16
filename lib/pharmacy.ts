@@ -4,8 +4,13 @@ export const PHARMACY = {
   name: "Bayajid Pharmacy & Surgical",
   shortName: "Bayajid Pharmacy",
   tagline: "& Surgical",
+  domain: "bayajid.com",
+  website: "https://bayajid.com",
   address: {
-    full: "Birganj, Dinajpur, Bangladesh",
+    /** Display address on site */
+    full: "Birganj, Dinajpur",
+    /** Used for Google Maps search */
+    mapsQuery: "Birganj, Dinajpur, Bangladesh",
   },
   phone: "+880 1820-250279",
   phoneTel: "+8801820250279",
