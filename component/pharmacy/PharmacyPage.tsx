@@ -36,10 +36,6 @@ export function PharmacyPage({
 
       <Hero />
 
-      <About />
-
-      <Services />
-
       <section id="products" className="scroll-mt-28">
         <Suspense fallback={null}>
           <CategoryFilter
@@ -74,6 +70,10 @@ export function PharmacyPage({
           </Suspense>
         </main>
       </section>
+
+      <About />
+
+      <Services />
 
       <Contact />
 

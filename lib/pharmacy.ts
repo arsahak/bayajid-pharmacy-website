@@ -12,8 +12,8 @@ export const PHARMACY = {
     /** Used for Google Maps search */
     mapsQuery: "Birganj, Dinajpur, Bangladesh",
   },
-  phone: "+880 1820-250279",
-  phoneTel: "+8801820250279",
+  phone: "+880 1780-516773",
+  phoneTel: "+8801780516773",
   hours: "8:00 AM – 10:00 PM",
   hoursNote: "Daily",
 } as const;

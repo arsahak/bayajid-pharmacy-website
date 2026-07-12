@@ -24,6 +24,8 @@ export const translations = {
     heroFeature3: "লাইসেন্সপ্রাপ্ত ফার্মেসি",
     browseProducts: "পণ্য দেখুন",
     emergencyCall: "জরুরি কল",
+    searchPlaceholder: "পণ্যের নাম, ব্র্যান্ড বা জেনেরিক লিখুন...",
+    searchButton: "খুঁজুন",
 
     aboutLabel: "আমাদের সম্পর্কে",
     aboutTitle: "বায়াজিদ ফার্মেসিতে স্বাগতম",
@@ -128,6 +130,8 @@ export const translations = {
     heroFeature3: "Licensed Pharmacy",
     browseProducts: "Browse Products",
     emergencyCall: "Emergency Call",
+    searchPlaceholder: "Search by name, brand, or generic...",
+    searchButton: "Search",
 
     aboutLabel: "About Us",
     aboutTitle: "Welcome to Bayajid Pharmacy",

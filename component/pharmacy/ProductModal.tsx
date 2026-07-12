@@ -14,6 +14,7 @@ import {
 import type { Product } from "@/app/actions/products";
 import { PHARMACY } from "@/lib/pharmacy";
 import { useTranslation } from "@/lib/useTranslation";
+import { getPriceInfo } from "@/lib/pricing";
 
 interface ProductModalProps {
   product: Product | null;
@@ -39,6 +40,7 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
   if (!product) return null;
 
   const inStock = product.stock > 0;
+  const priceInfo = getPriceInfo(product);
 
   return (
     <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-4">
@@ -62,7 +64,7 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
           <X className="w-5 h-5" />
         </button>
 
-        <div className="aspect-video sm:aspect-[16/10] bg-gradient-to-br from-green-50 to-teal-50 dark:from-green-950/40 dark:to-teal-950/40 flex items-center justify-center border-b border-gray-100 dark:border-zinc-800">
+        <div className="relative aspect-video sm:aspect-[16/10] bg-gradient-to-br from-green-50 to-teal-50 dark:from-green-950/40 dark:to-teal-950/40 flex items-center justify-center border-b border-gray-100 dark:border-zinc-800">
           {product.mainImage ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -72,6 +74,11 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
             />
           ) : (
             <Package className="w-20 h-20 text-green-300" />
+          )}
+          {priceInfo.hasDiscount && (
+            <span className="absolute top-4 right-16 bg-red-600 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">
+              -{priceInfo.percentOff}%
+            </span>
           )}
         </div>
 
@@ -111,9 +118,21 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
 
           <div className="flex items-center justify-between pt-2 border-t border-gray-100">
             <div>
-              <p className="text-2xl font-bold text-green-700 dark:text-green-400">
-                ৳{product.price.toFixed(2)}
-              </p>
+              <div className="flex items-center gap-2">
+                <p className="text-2xl font-bold text-green-700 dark:text-green-400">
+                  ৳{priceInfo.finalPrice.toFixed(2)}
+                </p>
+                {priceInfo.hasDiscount && (
+                  <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-700 border border-red-200">
+                    -{priceInfo.percentOff}%
+                  </span>
+                )}
+              </div>
+              {priceInfo.hasDiscount && (
+                <p className="text-sm text-gray-400 dark:text-zinc-500 line-through">
+                  ৳{product.price.toFixed(2)}
+                </p>
+              )}
               <p className="text-xs text-gray-400 dark:text-zinc-500">{tr("modalPricePer")} {product.unit}</p>
             </div>
             <span

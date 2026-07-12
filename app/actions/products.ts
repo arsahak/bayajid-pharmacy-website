@@ -7,6 +7,8 @@ export interface Product {
   category: string;
   brand: string;
   price: number;
+  discountPrice?: number;
+  discountPercentage?: number;
   stock: number;
   unit: string;
   genericName: string;
@@ -27,6 +29,22 @@ export interface ProductsResponse {
     limit: number;
     totalPages: number;
     hasMore: boolean;
+  };
+}
+
+interface RawApiProduct extends Omit<Product, "mainImage"> {
+  mainImage: string | { url: string; thumbUrl?: string; displayUrl?: string } | null;
+}
+
+interface RawApiResponse {
+  products: RawApiProduct[];
+  pagination: ProductsResponse["pagination"];
+}
+
+function normalizeProduct(p: RawApiProduct): Product {
+  return {
+    ...p,
+    mainImage: typeof p.mainImage === "object" && p.mainImage ? p.mainImage.url : p.mainImage,
   };
 }
 
@@ -52,8 +70,11 @@ export async function getProducts(params: {
     });
 
     if (!res.ok) throw new Error(`API error: ${res.status}`);
-    const data: ProductsResponse = await res.json();
-    return data;
+    const data: RawApiResponse = await res.json();
+    return {
+      products: data.products.map(normalizeProduct),
+      pagination: data.pagination,
+    };
   } catch {
     return {
       products: [],
@@ -68,7 +89,7 @@ export async function getCategories(): Promise<string[]> {
     url.searchParams.set("limit", "200");
     const res = await fetch(url.toString(), { next: { revalidate: 300 } });
     if (!res.ok) return [];
-    const data: ProductsResponse = await res.json();
+    const data: RawApiResponse = await res.json();
     return Array.from(new Set(data.products.map((p) => p.category))).filter(Boolean);
   } catch {
     return [];
