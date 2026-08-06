@@ -1,9 +1,11 @@
 "use client";
 
-import { Package, Tag, Building2 } from "lucide-react";
+import { useState } from "react";
+import { Package, Tag, Building2, ShoppingCart, ShoppingBag, Check } from "lucide-react";
 import type { Product } from "@/app/actions/products";
 import { useTranslation } from "@/lib/useTranslation";
 import { getPriceInfo } from "@/lib/pricing";
+import { useCart } from "@/lib/CartContext";
 
 interface ProductCardProps {
   product: Product;
@@ -12,8 +14,23 @@ interface ProductCardProps {
 
 export function ProductCard({ product, onView }: ProductCardProps) {
   const { tr } = useTranslation();
+  const { addToCart, openCart } = useCart();
   const inStock = product.stock > 0;
   const priceInfo = getPriceInfo(product);
+  const [justAdded, setJustAdded] = useState(false);
+
+  const handleAddToCart = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    addToCart(product);
+    setJustAdded(true);
+    setTimeout(() => setJustAdded(false), 1500);
+  };
+
+  const handleOrderNow = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    addToCart(product);
+    openCart();
+  };
 
   return (
     <article
@@ -87,7 +104,42 @@ export function ProductCard({ product, onView }: ProductCardProps) {
         </span>
       </div>
 
-      <div className="mt-2 flex items-center justify-center gap-1 text-xs font-medium text-green-600 dark:text-green-400 opacity-0 group-hover:opacity-100 transition-opacity">
+      <div className="mt-2 flex items-center gap-1.5">
+        <button
+          type="button"
+          onClick={handleAddToCart}
+          disabled={!inStock}
+          className={`flex-1 flex items-center justify-center gap-1.5 text-xs font-semibold py-2 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${
+            justAdded
+              ? "bg-green-100 dark:bg-green-950/60 text-green-700 dark:text-green-400"
+              : "bg-green-50 dark:bg-green-950/50 hover:bg-green-100 dark:hover:bg-green-950 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800"
+          }`}
+        >
+          {justAdded ? (
+            <>
+              <Check className="w-3.5 h-3.5" />
+              {tr("addedToCart")}
+            </>
+          ) : (
+            <>
+              <ShoppingCart className="w-3.5 h-3.5" />
+              {tr("addToCart")}
+            </>
+          )}
+        </button>
+
+        <button
+          type="button"
+          onClick={handleOrderNow}
+          disabled={!inStock}
+          className="flex-1 flex items-center justify-center gap-1.5 text-xs font-semibold py-2 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed bg-green-600 hover:bg-green-700 text-white"
+        >
+          <ShoppingBag className="w-3.5 h-3.5" />
+          {tr("orderNow")}
+        </button>
+      </div>
+
+      <div className="mt-1.5 flex items-center justify-center gap-1 text-[11px] font-medium text-green-600 dark:text-green-400 opacity-0 group-hover:opacity-100 transition-opacity">
         <Tag className="w-3 h-3" />
         {tr("viewDetails")}
       </div>

@@ -2,12 +2,16 @@
 
 import { NAV_ITEMS, PHARMACY } from "@/lib/pharmacy";
 import { useTranslation } from "@/lib/useTranslation";
-import { AlertTriangle, Cross, MapPin, Menu, Phone, X } from "lucide-react";
+import { useCart } from "@/lib/CartContext";
+import { AlertTriangle, Cross, MapPin, Menu, Package, Phone, ShoppingCart, X } from "lucide-react";
 import { useState } from "react";
 import { LocaleThemeControls } from "./LocaleThemeControls";
+import { CartDrawer } from "./CartDrawer";
+import { CartCheckoutModal } from "./CartCheckoutModal";
 
 export function Navbar() {
   const { tr } = useTranslation();
+  const { totalItems, isCartOpen, openCart, closeCart } = useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
   const closeMobile = () => setMobileOpen(false);
 
@@ -68,6 +72,29 @@ export function Navbar() {
             <LocaleThemeControls compact />
 
             <a
+              href="/orders"
+              className="p-2.5 rounded-xl text-gray-600 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors shrink-0"
+              aria-label={tr("myOrders")}
+              title={tr("myOrders")}
+            >
+              <Package className="w-5 h-5" />
+            </a>
+
+            <button
+              type="button"
+              onClick={openCart}
+              className="relative p-2.5 rounded-xl text-gray-600 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors shrink-0"
+              aria-label={tr("cart")}
+            >
+              <ShoppingCart className="w-5 h-5" />
+              {totalItems > 0 && (
+                <span className="absolute -top-1 -right-1 min-w-4.5 h-4.5 px-1 flex items-center justify-center text-[10px] font-bold rounded-full bg-green-600 text-white">
+                  {totalItems}
+                </span>
+              )}
+            </button>
+
+            <a
               href={`tel:${PHARMACY.phoneTel}`}
               className="hidden sm:inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-colors shrink-0"
             >
@@ -118,6 +145,9 @@ export function Navbar() {
           </div>
         )}
       </div>
+
+      <CartDrawer open={isCartOpen} onClose={closeCart} />
+      <CartCheckoutModal />
     </header>
   );
 }

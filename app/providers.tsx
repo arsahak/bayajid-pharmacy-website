@@ -2,11 +2,14 @@
 
 import { LanguageProvider } from "@/lib/LanguageContext";
 import { ThemeProvider } from "@/lib/ThemeContext";
+import { CartProvider } from "@/lib/CartContext";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <ThemeProvider>
-      <LanguageProvider>{children}</LanguageProvider>
+      <LanguageProvider>
+        <CartProvider>{children}</CartProvider>
+      </LanguageProvider>
     </ThemeProvider>
   );
 }

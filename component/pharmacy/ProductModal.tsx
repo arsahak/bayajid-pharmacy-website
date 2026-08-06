@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
   X,
   Package,
@@ -10,11 +10,15 @@ import {
   Barcode,
   AlertCircle,
   Phone,
+  ShoppingCart,
+  ShoppingBag,
+  Check,
 } from "lucide-react";
 import type { Product } from "@/app/actions/products";
 import { PHARMACY } from "@/lib/pharmacy";
 import { useTranslation } from "@/lib/useTranslation";
 import { getPriceInfo } from "@/lib/pricing";
+import { useCart } from "@/lib/CartContext";
 
 interface ProductModalProps {
   product: Product | null;
@@ -23,6 +27,8 @@ interface ProductModalProps {
 
 export function ProductModal({ product, onClose }: ProductModalProps) {
   const { tr } = useTranslation();
+  const { addToCart, openCart } = useCart();
+  const [justAdded, setJustAdded] = useState(false);
 
   useEffect(() => {
     if (!product) return;
@@ -37,10 +43,27 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
     };
   }, [product, onClose]);
 
+  // Reset the "added" confirmation whenever a different product opens
+  useEffect(() => {
+    setJustAdded(false);
+  }, [product]);
+
   if (!product) return null;
 
   const inStock = product.stock > 0;
   const priceInfo = getPriceInfo(product);
+
+  const handleAddToCart = () => {
+    addToCart(product);
+    setJustAdded(true);
+    setTimeout(() => setJustAdded(false), 1500);
+  };
+
+  const handleOrderNow = () => {
+    addToCart(product);
+    onClose();
+    openCart();
+  };
 
   return (
     <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-4">
@@ -144,6 +167,41 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
             >
               {inStock ? `${product.stock} ${tr("inStock")}` : tr("outOfStock")}
             </span>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleAddToCart}
+              disabled={!inStock}
+              className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${
+                justAdded
+                  ? "bg-green-100 dark:bg-green-950/60 text-green-700 dark:text-green-400"
+                  : "bg-green-50 dark:bg-green-950/50 hover:bg-green-100 dark:hover:bg-green-950 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800"
+              }`}
+            >
+              {justAdded ? (
+                <>
+                  <Check className="w-4 h-4" />
+                  {tr("addedToCart")}
+                </>
+              ) : (
+                <>
+                  <ShoppingCart className="w-4 h-4" />
+                  {tr("addToCart")}
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleOrderNow}
+              disabled={!inStock}
+              className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed bg-green-600 hover:bg-green-700 text-white"
+            >
+              <ShoppingBag className="w-4 h-4" />
+              {tr("orderNow")}
+            </button>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3">
