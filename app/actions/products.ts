@@ -48,7 +48,12 @@ function normalizeProduct(p: RawApiProduct): Product {
   };
 }
 
-const BASE_URL = "https://genflyo-pos-system-backend.vercel.app/api/products/all";
+const API_BASE = (
+  process.env.BACKEND_API_URL ||
+  process.env.NEXT_PUBLIC_API_URL ||
+  "https://genflyo-pos-system-backend.vercel.app"
+).replace(/\/+$/, "");
+const BASE_URL = `${API_BASE}/api/products/all`;
 
 export async function getProducts(params: {
   search?: string;

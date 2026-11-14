@@ -1,7 +1,12 @@
 "use server";
 
-const BASE_URL = "https://genflyo-pos-system-backend.vercel.app/api/web-orders";
-const OTP_URL = "https://genflyo-pos-system-backend.vercel.app/api/otp";
+const API_BASE = (
+  process.env.BACKEND_API_URL ||
+  process.env.NEXT_PUBLIC_API_URL ||
+  "https://genflyo-pos-system-backend.vercel.app"
+).replace(/\/+$/, "");
+const BASE_URL = `${API_BASE}/api/web-orders`;
+const OTP_URL = `${API_BASE}/api/otp`;
 
 export interface OrderItemInput {
   productId?: string;
